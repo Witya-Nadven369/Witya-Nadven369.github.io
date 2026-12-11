@@ -18,14 +18,16 @@ svg { display: block; max-width: 100%; }
 .skip-link { position: absolute; top: 12px; left: 12px; z-index: 2; padding: 14px 20px; border-radius: 10px; background: #fff; transform: translateY(-160%); }
 .skip-link:focus { transform: none; }
 .site-header { display: flex; align-items: center; gap: 48px; min-height: 100px; border-bottom: 1px solid #dfe5ef; }
-.brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 24px; font-weight: 750; letter-spacing: -.06em; }
-.brand-dot { color: #5874bb; }
+.brand { display: inline-flex; align-items: center; gap: 12px; min-width: 0; min-height: 44px; font-size: 24px; font-weight: 750; letter-spacing: -.045em; }
+.brand-copy { min-width: 0; }
+.brand-title { display: block; line-height: 1.15; }
 .brand-caption { display: block; margin-top: 2px; font-size: 10px; font-weight: 500; letter-spacing: .07em; color: #606e84; }
-.brand-mark { display: grid; grid-template-columns: repeat(2, 8px); gap: 4px; padding: 11px; border: 1px solid #d8e1f4; border-radius: 13px; background: #edf2ff; }
+.brand-mark { display: grid; flex-shrink: 0; grid-template-columns: repeat(2, 8px); gap: 4px; padding: 11px; border: 1px solid #d8e1f4; border-radius: 13px; background: #edf2ff; }
 .brand-mark i { width: 8px; height: 8px; background: #5778c7; border-radius: 2px; }
 .brand-mark i:nth-child(2) { opacity: .6; }
 .brand-mark i:nth-child(3) { opacity: .4; }
 .brand-mark i:nth-child(4) { opacity: .8; }
+.site-header nav { flex-shrink: 0; }
 .site-header nav a { display: inline-flex; align-items: center; gap: 13px; min-height: 44px; font-size: 13px; font-weight: 600; }
 .site-header nav a:hover, .site-footer a:hover { color: #385dc8; text-decoration: underline; text-underline-offset: 5px; }
 .browser-note { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; font-size: 12px; color: #667389; }
@@ -92,8 +94,9 @@ h1 > span { color: #6880ae; }
 }
 @media (max-width: 640px) {
   .page-wrap { width: calc(100% - 36px); }
-  .site-header { min-height: 84px; gap: 20px; justify-content: space-between; }
-  .brand { font-size: 23px; }
+  .site-header { min-height: 84px; gap: 16px; justify-content: space-between; }
+  .brand { gap: 10px; font-size: clamp(18px, 5vw, 23px); }
+  .brand-caption { letter-spacing: .01em; }
   .browser-note { display: none; }
   .site-header nav a { font-size: 12px; gap: 8px; }
   .intro { padding-block: 36px 32px; gap: 20px; }
