@@ -1,6 +1,6 @@
 # Witya-Nadven369.github.io
 
-Статический каталог веб-приложений: [РЗиА Вектор](https://witya-nadven369.github.io/RZiA-Vector-Downloads/) и [Академия Души — Матричный код](https://witya-nadven369.github.io/akademiya-dushi-matrichnii-kod-site/).
+В каталоге представлены [РЗиА Вектор](https://witya-nadven369.github.io/RZiA-Vector-Downloads/), [Академия Души — Матричный код](https://witya-nadven369.github.io/akademiya-dushi-matrichnii-kod-site/) и [Волшебный экран для Windows](https://github.com/Witya-Nadven369/Magic-Screen-Downloads/releases/latest).
 
 Корень сайта: `https://witya-nadven369.github.io/`. Сборка и JavaScript для навигации не нужны; карточки содержат обычные HTML-ссылки. Чтобы добавить приложение, добавить в `.project-grid` ещё одну `.project-card` с уникальным id заголовка, кратким описанием и настоящим URL, обновить `.project-count`. Декоративную иллюстрацию можно заменить или убрать; при копировании SVG его id должны оставаться уникальными. Карты приложений остаются в их собственных репозиториях; новую директиву Sitemap добавляют только после проверки реальной карты.
 
