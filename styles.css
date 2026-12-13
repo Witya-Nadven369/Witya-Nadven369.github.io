@@ -53,9 +53,10 @@ h1 > span { color: #6880ae; }
 .matrix-art .art-label { color: #5d8178; }
 .art-number { position: absolute; top: 16px; right: 24px; font-size: 19px; font-weight: 500; letter-spacing: -.05em; color: #a7b9d5; }
 .matrix-art .art-number { color: #a8c3b9; }
-.vector-diagram, .matrix-diagram { position: absolute; width: 100%; height: 228px; top: 13px; }
+.vector-diagram { position: absolute; width: 100%; height: 228px; top: 13px; }
 .art-caption { position: absolute; right: 17px; bottom: 14px; padding: 5px 9px; border-radius: 6px; border: 1px solid #ffffffb3; background: #ffffff9e; font-size: 9px; letter-spacing: .02em; color: #607797; }
 .matrix-art .art-caption { color: #5d8178; }
+.quantum-logo { width: 100%; height: calc(100% - 56px); margin-block: 15px 41px; object-fit: contain; filter: contrast(1.16); mix-blend-mode: multiply; }
 .project-content { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 26px 28px 28px; }
 .project-category { display: flex; align-items: center; gap: 7px; margin: 0 0 12px; font-size: 11px; font-weight: 600; color: #5370ad; }
 .category-icon { display: inline-grid; place-items: center; width: 21px; height: 21px; border-radius: 6px; background: #edf2fc; font-size: 13px; }
@@ -85,7 +86,7 @@ h1 > span { color: #6880ae; }
   .intro-description { margin: 0; max-width: 510px; font-size: 14px; }
   .project-grid { gap: 18px; }
   .project-art { height: 208px; }
-  .vector-diagram, .matrix-diagram { height: 198px; }
+  .vector-diagram { height: 198px; }
   .project-content { padding: 22px; }
   .project-content h3 { font-size: 24px; min-height: 64px; }
   .project-category { font-size: 10px; }
@@ -107,7 +108,7 @@ h1 > span { color: #6880ae; }
   .section-heading h2 { font-size: 12px; }
   .project-grid { grid-template-columns: 1fr; gap: 22px; }
   .project-art { height: 205px; }
-  .vector-diagram, .matrix-diagram { height: 197px; top: 12px; }
+  .vector-diagram { height: 197px; top: 12px; }
   .art-label { top: 20px; left: 22px; font-size: 8px; }
   .art-number { top: 15px; right: 22px; font-size: 17px; }
   .art-caption { font-size: 8px; }

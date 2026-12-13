@@ -3,4 +3,4 @@ Allow: /
 
 Sitemap: https://witya-nadven369.github.io/sitemap.xml
 Sitemap: https://witya-nadven369.github.io/RZiA-Vector-Downloads/sitemap.xml
-Sitemap: https://witya-nadven369.github.io/akademiya-dushi-matrichnii-kod-site/sitemap.xml
+Sitemap: https://witya-nadven369.github.io/akademiya-dushi-kvantovaya-numerologiya-site/sitemap.xml
