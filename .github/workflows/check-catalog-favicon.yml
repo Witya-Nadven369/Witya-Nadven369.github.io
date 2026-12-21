@@ -1,144 +1,65 @@
-name: Check published favicons before catalog update
+name: Check Yandex Webmaster favicon guidance
 on:
   push:
     branches: [feature/catalog-favicon]
     paths: [.github/workflows/check-catalog-favicon.yml]
 permissions: {}
 jobs:
-  check:
-    if: github.event.created && !github.event.deleted && github.run_attempt == 1
+  guidance:
+    if: github.event.after != '0000000000000000000000000000000000000000' && github.run_attempt == 1
     runs-on: ubuntu-24.04
-    timeout-minutes: 7
+    timeout-minutes: 2
     steps:
-      - name: Validate published pages, icons, manifests, sitemaps and reference links
+      - name: Verify sizes, indexing terms and recrawl link in Yandex Help
         shell: python
         run: |
-          import hashlib, json, re, urllib.request as web
           from html.parser import HTMLParser
-          base="https://witya-nadven369.github.io"
-          checks=[
-            [
-              "/robots.txt",
-              "text/plain",
-              "dee3a170220ae6cf9706522f7ae51df009510a1f3f327a32ed2f246162df6725"
-            ],
-            [
-              "/",
-              "text/html",
-              "27cecbd5c2fa733dc50c312d9a161829bcbcb87e55a635f6571863230f84408c"
-            ],
-            [
-              "/sitemap.xml",
-              "application/xml",
-              "9e94e5327e2776c08be701fd670db8c4986445527de9373f7625d41997c7ae9c"
-            ],
-            [
-              "/RZiA-Vector-Downloads/",
-              "text/html",
-              "f09c97e6d8deebfced7e2d15dce6b1dc061c81f07296e9566a5f1e6635c19391"
-            ],
-            [
-              "/RZiA-Vector-Downloads/sitemap.xml",
-              "application/xml",
-              "59f374cd24249b059b08ce03f2e20b33ea5078f3b64c4e6577ffe75f3045ec21"
-            ],
-            [
-              "/RZiA-Vector-Downloads/favicon.svg",
-              "image/svg+xml",
-              "7cec166f16579645445c7d2508253cae8b314b927cbc9a0d1502e155199b3715"
-            ],
-            [
-              "/akademiya-dushi-kvantovaya-numerologiya/",
-              "text/html",
-              "616dc1629396b0a93e6835cf66c284a31d733ddeae4c367d99fdf653c9bad76d"
-            ],
-            [
-              "/akademiya-dushi-kvantovaya-numerologiya/sitemap.xml",
-              "application/xml",
-              "7c9b78c5229b3bd4b6dc8768ac952b92960576fd6bdbb07a4cdaf38749a5fe98"
-            ],
-            [
-              "/akademiya-dushi-kvantovaya-numerologiya/favicon.ico",
-              "image/vnd.microsoft.icon",
-              "bf92bf347d5ed0eb7ab13fe6d65368bdf298fdde18285822b5a76c20106ab914"
-            ],
-            [
-              "/akademiya-dushi-kvantovaya-numerologiya/icons/favicon-32.png",
-              "image/png",
-              "f2a55e0622daff706ed65604528a313c242332dcec945ccfbe9512673f099502"
-            ],
-            [
-              "/akademiya-dushi-kvantovaya-numerologiya/icons/apple-touch-icon.png",
-              "image/png",
-              "065db151facd178ac2f16149ff639df4feb2e13875f3c65b31266ee6f4de1863"
-            ],
-            [
-              "/akademiya-dushi-kvantovaya-numerologiya/site.webmanifest",
-              "application/manifest+json",
-              "73932a5e18c5642c314db981c594be93e3d99e1059fc9ec32c45b090f9931b6f"
-            ],
-            [
-              "/akademiya-dushi-kvantovaya-numerologiya/icons/icon-192.png",
-              "image/png",
-              "ba19805d75b8289abce34a63683a93fc5b3a5daf827d621bc41bdca684d65093"
-            ],
-            [
-              "/akademiya-dushi-kvantovaya-numerologiya/icons/icon-512.png",
-              "image/png",
-              "dfc20e2ffaa95c5e93ab53e3a3321ba78d729000505766af744144cc732b2f02"
-            ],
-            [
-              "/yandex_4d27a476483bf91b.html",
-              "text/html",
-              "9b94951943f9b38910e65b1cc397b96724c5ab0288f6b0e207974726d7922931"
-            ],
-            [
-              "/favicon.svg",
-              "image/svg+xml",
-              "7cec166f16579645445c7d2508253cae8b314b927cbc9a0d1502e155199b3715"
-            ]
-          ]
-          failures=[]
-          for path, mime, expected in checks:
-              try:
-                  with web.urlopen(base+path,timeout=18) as res:
-                      actual=res.headers.get_content_type()
-                      data=res.read(1000000)
-                      digest=hashlib.sha256(data).hexdigest()
-                      types={mime}
-                      if mime=='image/vnd.microsoft.icon':
-                          types.add('image/x-icon')
-                      if mime=='application/manifest+json':
-                          types.add('application/json')
-                      if mime=='application/xml':
-                          types.add('text/xml')
-                      robots=res.headers.get("X-Robots-Tag","")
-                      print("FAVCHECK",json.dumps(dict(path=path,status=res.status,mime=actual,sha256=digest,exact=res.url==base+path,robots=robots)))
-                      if res.status!=200 or actual not in types or digest!=expected or res.url!=base+path or 'noindex' in robots.lower():
-                          failures.append(path)
-              except Exception as error:
-                  print("HTTP error",path,str(error))
-                  failures.append(path)
-          class HelpText(HTMLParser):
+          import re, json, urllib.request as web, urllib.parse as parse
+          class Guide(HTMLParser):
               def __init__(self):
                   super().__init__()
-                  self.content=[]
+                  self.words=[]
                   self.hidden=False
+                  self.links={}
+                  self.href=None
               def handle_starttag(self,tag,attrs):
                   if tag in ('script','style'): self.hidden=True
+                  if tag=='a': self.href=dict(attrs).get('href')
               def handle_endtag(self,tag):
                   if tag in ('script','style'): self.hidden=False
+                  if tag=='a': self.href=None
               def handle_data(self,data):
-                  if not self.hidden: self.content.append(data)
-          for topic in ['search-results/favicon','robot-workings/site-reindex']:
-              url='https://yandex.ru/support/webmaster/ru/'+topic
-              try:
-                  with web.urlopen(url,timeout=15) as res:
-                      doc=HelpText()
-                      doc.feed(res.read(2500000).decode('utf-8'))
-                      body=' '.join(' '.join(doc.content).split()).lower().replace('×','x').replace('х','x')
-                      words=['favicon','16x16','32x32','48x48','120x120','svg','png','ico','200 ok','robots.txt','переобход страниц','индексирование','переобход','фавиконка','для всех страниц','для разных страниц','для разных разделов','один сайт','главной страницы','в корневом каталоге','обновления поисковой базы']
-                      print("GUIDE",topic,res.status,res.url.split('?')[0],json.dumps([w for w in words if w in body],ensure_ascii=False))
-              except Exception as error:
-                  print('Help link not verified',topic,type(error).__name__)
-          if failures: raise SystemExit("Check these URLs: "+str(failures))
+                  if self.hidden: return
+                  self.words.append(data)
+                  if self.href and re.search(r'переобход|обновлени[ея] страниц|переиндексац',data,re.I):
+                      self.links[self.href]=data.strip()[:55]
+          def read(url):
+              p=Guide()
+              with web.urlopen(url,timeout=20) as res:
+                  assert res.status==200
+                  p.feed(res.read(2500000).decode('utf-8'))
+              return p
+          root='https://yandex.ru/support/webmaster/ru/'
+          url=root+'search-results/favicon'
+          page=read(url)
+          text=' '.join(' '.join(page.words).split())
+          sizes=sorted(set(re.findall(r'\b\d{1,4}\s*[×хx*✕]\s*\d{1,4}\b',text)))
+          print('SIZES',sizes)
+          print('FORMATS',sorted(set(re.findall(r'\b(?:svg|png|gif|ico|jpeg|webp|bmp|jpg)\b',text.lower()))))
+          for name,pattern in {
+              'size':r'размер\w* (?:фавикон\w*|значк\w*|\d+)|\d+ пиксел\w*|\d+ [кКмМ][бБ]',
+              'robot':r'YandexFavicons|YandexImages|YandexBot|главн\w* страниц\w*',
+              'scope':r'одн\w+ (?:сайт\w*|фавикон\w*|домен\w*)|для (?:кажд\w+|всех|разн\w+) (?:страниц\w*|раздел\w*|поддомен\w*)|разн\w+ фавикон\w*',
+              'timing':r'недел\w*|переобход\w*|переиндексац\w*|обновлени\w+ (?:базы|выдачи|информации)',
+              'recommended':r'рекоменду\w* (?:использовать|формат|размер|добавить|фавикон\w*)'
+          }.items():
+              terms=[text[max(0,m.start()-37):m.end()+43] for m in re.finditer(pattern,text,re.I)]
+              print('MATCH',name,json.dumps(terms[-6:],ensure_ascii=False))
+          print('INDEXLINKS',[(parse.urljoin(url,h).split('?')[0],label) for h,label in page.links.items()][:8])
+          for href,label in page.links.items():
+              link=parse.urljoin(url,href).split('?')[0]
+              if not link.startswith(root) or 'переобход' not in label.lower(): continue
+              target=read(link)
+              body=' '.join(' '.join(target.words).split())
+              print('RECRAWL',link,'Переобход страниц' in body,sorted(set(re.findall(r'Отправить|Переобход страниц|Индексирование|Подать заявку|Добавить',body))))
+              break
