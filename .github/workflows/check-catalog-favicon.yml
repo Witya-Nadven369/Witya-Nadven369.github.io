@@ -22,7 +22,9 @@ jobs:
                   self.hidden=False
                   self.links={}
                   self.href=None
+              self.base=None
               def handle_starttag(self,tag,attrs):
+              if tag=='base': self.base=dict(attrs).get('href')
                   if tag in ('script','style'): self.hidden=True
                   if tag=='a': self.href=dict(attrs).get('href')
               def handle_endtag(self,tag):
@@ -55,11 +57,12 @@ jobs:
           }.items():
               terms=[text[max(0,m.start()-37):m.end()+43] for m in re.finditer(pattern,text,re.I)]
               print('MATCH',name,json.dumps(terms[-6:],ensure_ascii=False))
-          print('INDEXLINKS',[(parse.urljoin(url,h).split('?')[0],label) for h,label in page.links.items()][:8])
-          for href,label in page.links.items():
-              link=parse.urljoin(url,href).split('?')[0]
-              if not link.startswith(root) or 'переобход' not in label.lower(): continue
-              target=read(link)
-              body=' '.join(' '.join(target.words).split())
-              print('RECRAWL',link,'Переобход страниц' in body,sorted(set(re.findall(r'Отправить|Переобход страниц|Индексирование|Подать заявку|Добавить',body))))
-              break
+          link=root+'robot-workings/site-reindex'
+          print('BASE',page.base)
+          assert any(parse.urljoin('https://yandex.ru/support/webmaster/',href).split('?')[0].split('#')[0]==link for href in page.links)
+          target=read(link)
+          body=' '.join(' '.join(target.words).split())
+          print('RECRAWL',link,sorted(set(re.findall(r'Отправить|Переобход страниц|Индексирование|Подать заявку|Добавить|Переобход|Переиндексация|Индексирование страниц',body))))
+          print('STEPS',[body[max(0,m.start()-38):m.end()+45] for m in re.finditer(r'нажмите|переобход страниц|Введите адрес|заявк[уи] на',body,re.I)][:5])
+          print('RULES',[text[max(0,m.start()-38):m.end()+45] for m in re.finditer(r'несколько фавикон|первую|последнюю|всех страниц|поиска отображается одна|но разн|приоритет',text,re.I)][:5])
+          assert all(size in sizes for size in ['120 × 120','16 × 16','32 × 32'])
