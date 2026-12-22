@@ -78,6 +78,12 @@ h1 > span { color: #6880ae; }
 .site-footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 76px; padding-block: 16px; border-top: 1px solid #dfe5ef; font-size: 10px; color: #606e84; }
 .site-footer a { display: inline-flex; align-items: center; min-height: 44px; gap: 5px; color: #586c8f; }
 .footer-note { color: #606e84; }
+.analytics { margin-block: 14px; max-width: 760px; font-size: 13px; line-height: 1.55; color: #4a5971; }
+.analytics p { margin: 0 0 8px; }
+.analytics button { font: inherit; color: #3856a9; background: #fff; padding: 8px 14px; border: 1px solid #cdd7ea; border-radius: 12px; min-height: 44px; margin: 4px 8px 4px 0; cursor: pointer; }
+.analytics button[aria-controls] { background: transparent; padding: 0; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+.analytics button:disabled { opacity: .6; cursor: default; }
+.analytics button:focus-visible { outline: 3px solid #293f86; outline-offset: 3px; }
 @media (min-width: 1600px) { .intro { padding-block: 76px 62px; } }
 @media (max-width: 900px) {
   .page-wrap { width: calc(100% - 56px); }

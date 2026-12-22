@@ -26,6 +26,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
     <link rel="manifest" href="/site.webmanifest">
     <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/analytics.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#projects">Перейти к приложениям</a>
@@ -123,6 +124,18 @@
         </section>
         <aside class="catalog-note" aria-label="О каталоге"><span class="note-icon" aria-hidden="true"><svg class="small-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 18L18 6M6 6H18V18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p>Разные направления — один удобный старт.<span>Первые два приложения работают в браузере. Для Windows доступна загрузка с GitHub.</span></p></aside>
       </main>
+
+      <section class="analytics" aria-label="Настройки аналитики" hidden>
+        <button type="button" aria-controls="analytics-options" aria-expanded="true">Настройки аналитики</button>
+        <span id="analytics-choice">Необязательная</span>
+        <div id="analytics-options">
+          <p>Яндекс.Метрика помогает оценивать посещаемость каталога. С вашего разрешения Яндекс получает адрес страницы, источник перехода и технические данные устройства, определяет регион по IP и может использовать cookies.</p>
+          <p>Каталог работает и без аналитики. Выбор действует только здесь. Вы можете изменить его в любой момент.</p>
+          <button type="button" value="accepted">Разрешить аналитику</button>
+          <button type="button" value="declined">Без аналитики</button>
+        </div>
+        <p role="status" hidden></p>
+      </section>
 
       <footer class="site-footer">
         <span>Проекты <a href="https://github.com/Witya-Nadven369">Witya-Nadven369 <span aria-hidden="true"><svg class="small-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 18L18 6M6 6H18V18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></span>
