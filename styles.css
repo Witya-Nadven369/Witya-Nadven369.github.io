@@ -170,3 +170,81 @@ body:has(.analytics[open]) { overflow: hidden; }
   .magic-card h3 { min-height: 0; }
   .magic-card .open-app { min-width: 280px; align-self: flex-start; }
 }
+
+.consent-notice {
+  position: fixed;
+  z-index: 3;
+  top: 116px;
+  right: max(48px, (100vw - 1180px) / 2);
+  max-height: calc(100dvh - 128px);
+  width: min(390px, calc(100vw - 28px));
+  padding: 18px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid #d6e0f2;
+  box-shadow: 0 12px 32px #253c741c, 0 2px 6px #253c7410;
+  color: #233149;
+  text-align: left;
+  text-shadow: none;
+}
+.consent-notice h2 {
+  margin: 0 24px 0 0;
+  font-size: 17px;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color: #253f77;
+}
+.consent-notice p {
+  margin: 9px 0 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #485b7b;
+}
+.consent-notice button { cursor: pointer; font-family: inherit; }
+.consent-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  line-height: 1;
+  background: transparent;
+  color: inherit;
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+}
+.consent-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.consent-buttons button {
+  min-height: 42px;
+  border-radius: 12px;
+  border: 1px solid #c9d8fa;
+  color: #254da4;
+  background: #eff4ff;
+  padding: 6px 3px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.consent-notice button:hover { background: #dfe9ff; }
+.consent-notice button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 480px), (max-height: 520px) {
+  .consent-notice { padding: 12px; border-radius: 16px; }
+  .consent-notice h2 { font-size: 15px; }
+  .consent-notice p { font-size: 12px; line-height: 1.4; margin: 6px 0 10px; }
+  .consent-buttons button { font-size: 12px; min-height: 40px; }
+  .consent-close { width: 32px; height: 32px; }
+}
+body:has(.consent-notice:not([hidden])) .intro-description { opacity: 0; }
+@media (max-width: 960px) {
+  body:has(.consent-notice:not([hidden])) .intro { opacity: 0; }
+  .consent-notice { top: 100px; right: 50%; transform: translateX(50%); }
+}
+@media (max-height: 500px) {
+  .consent-notice { top: 86px; max-height: calc(100dvh - 96px); }
+}
