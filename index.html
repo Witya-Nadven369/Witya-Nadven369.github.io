@@ -130,6 +130,17 @@
         <button type="button" class="analytics-toggle" aria-controls="analytics-options" aria-haspopup="dialog" hidden>Настройки аналитики</button>
         <span class="footer-note">Выберите задачу. Откройте приложение.</span>
       </footer>
+      <section hidden class="consent-notice" aria-labelledby="consent-title" aria-describedby="consent-description">
+        <button type="button" class="consent-close" aria-label="Закрыть без выбора">
+          <span aria-hidden="true">×</span>
+        </button>
+        <h2 id="consent-title">Помогите нам развивать приложения</h2>
+        <p id="consent-description">Разрешите Яндекс Метрике собирать статистику посещений каталога, Квантовой Нумерологии и РЗиА Вектор. Вводимые данные и расчёты не передаются. Изменить решение можно в настройках аналитики.</p>
+        <div class="consent-buttons">
+          <button type="button" value="declined">Без аналитики</button>
+          <button type="button" value="accepted">Разрешить</button>
+        </div>
+      </section>
       <dialog class="analytics" id="analytics-options" aria-labelledby="analytics-title">
         <header>
           <h2 id="analytics-title">Настройки аналитики</h2>
@@ -139,7 +150,7 @@
         </header>
         <strong id="analytics-choice">Аналитика выключена</strong>
         <p>Яндекс.Метрика помогает оценить посещаемость каталога. С вашего разрешения Яндекс получает адрес страницы, источник перехода и данные устройства, определяет регион по IP и может использовать cookies.</p>
-        <p>Каталог работает и без аналитики. Выбор действует только здесь. Вы можете изменить его в любой момент.</p>
+        <p>Каталог работает и без аналитики. Выбор действует для каталога, Квантовой Нумерологии и РЗиА Вектор. Вы можете изменить его в любой момент.</p>
         <p role="status" hidden></p>
         <p class="analytics-unavailable" hidden>В этой вкладке счётчик не загрузился. Каталог работает как обычно.</p>
         <div class="analytics-actions">

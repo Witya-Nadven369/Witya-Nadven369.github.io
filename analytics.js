@@ -1,14 +1,17 @@
-'use strict'
+import { createConsent } from './shared-consent.js'
 
 const SITE_URL = 'https://witya-nadven369.github.io/'
 const counterId = 115285645
-const key = 'catalog.analytics.v1.' + counterId
+const consent = createConsent(counterId)
+const notice = document.querySelector('.consent-notice')
 const settings = document.querySelector('.analytics')
 const toggle = document.querySelector('.analytics-toggle')
-const choices = settings.querySelectorAll('button[value]')
+const choices = document.querySelectorAll('.analytics button[value], .consent-buttons button[value]')
 const unavailable = settings.querySelector('.analytics-unavailable')
 const statusText = settings.querySelector('[role="status"]')
 let activeFrame = null
+let viewed = false
+let previousView = false
 
 // Only return fixed public values. Never forward arbitrary hostnames, search terms or paths.
 function publicSource(raw) {
@@ -32,13 +35,15 @@ function publicSource(raw) {
 
 // https://yandex.ru/support/metrica/ru/code/counter-initialize
 // One automatic view. No manual hit, page title, form DOM, parent storage or tag manager.
-function createCounter(counterId, referrer) {
+function createCounter(counterId, referrer, defer) {
   const frame = document.createElement('iframe')
   frame.hidden = true
   frame.title = 'Яндекс.Метрика'
   frame.setAttribute('sandbox', 'allow-scripts')
   frame.referrerPolicy = 'no-referrer'
   const options = {
+    // Re-enabling in the same document must not send another automatic view.
+    ...(defer ? { defer: true } : {}),
     url: SITE_URL, referrer: publicSource(referrer), ssr: true,
     webvisor: false, clickmap: false, ecommerce: false, trackLinks: false,
     trackHash: false, accurateTrackBounce: false, sendTitle: false, disableYtm: true,
@@ -54,14 +59,6 @@ function createCounter(counterId, referrer) {
     <script async referrerpolicy="no-referrer" src="https://mc.yandex.ru/metrika/tag.js?id=${counterId}"
       onerror="parent.postMessage('metrica-error', '*')"></script>`
   return frame
-}
-
-function readChoice() {
-  try {
-    const value = localStorage.getItem(key)
-    if (value === 'accepted' || value === 'declined') return value
-  } catch { /* No readable preference means no permission. */ }
-  return null
 }
 
 function showStatus(message) {
@@ -84,42 +81,40 @@ function applyChoice(choice) {
     stop()
   } else if (!activeFrame) {
     try {
-      activeFrame = createCounter(counterId, document.referrer)
+      previousView = viewed
+      activeFrame = createCounter(counterId, document.referrer, previousView)
       document.body.append(activeFrame)
+      viewed = true
     } catch { failed() }
   }
 }
 
 function failed() {
+  viewed = previousView
   stop()
   unavailable.hidden = false
-}
-
-function choose(choice) {
-  showStatus('')
-  try { localStorage.setItem(key, choice) }
-  catch {
-    showStatus('Браузер не сохранил выбор. После обновления страницы может восстановиться прежняя настройка.')
-    if (choice === 'declined') {
-      try { localStorage.removeItem(key); showStatus('') } catch { /* Session only. */ }
-    }
-  }
-  applyChoice(choice)
-  settings.close()
 }
 
 window.addEventListener('message', event => {
   if (event.source && event.source === activeFrame?.contentWindow && event.data === 'metrica-error') failed()
 })
-window.addEventListener('storage', event => {
-  if (event.key !== null && event.key !== key) return
-  showStatus('')
-  applyChoice(readChoice())
+notice.querySelector('.consent-close').addEventListener('click', consent.dismiss)
+toggle.addEventListener('click', () => {
+  consent.dismiss()
+  settings.showModal()
 })
-toggle.addEventListener('click', () => settings.showModal())
 settings.querySelector('.analytics-close').addEventListener('click', () => settings.close())
 for (const button of choices) {
-  button.addEventListener('click', () => choose(button.value))
+  button.addEventListener('click', () => {
+    consent.choose(button.value)
+    if (settings.open) settings.close()
+  })
 }
 toggle.hidden = false
-applyChoice(readChoice())
+let previous
+consent.subscribe(({ choice, prompt, temporary }) => {
+  notice.hidden = !prompt
+  showStatus(temporary ? 'Браузер не сохранил выбор. После обновления страницы может восстановиться прежняя настройка.' : '')
+  if (previous !== choice) applyChoice(choice)
+  previous = choice
+})
