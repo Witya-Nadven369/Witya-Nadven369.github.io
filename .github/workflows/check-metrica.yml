@@ -37,6 +37,7 @@ jobs:
             const ctx=await browser.newContext();
             const page=await ctx.newPage();
             const calls=[],errors=[];
+            page.on('console',m=>{ if(m.type()==='error') console.log(m.text().slice(0,120)); });
             let loads=0;
             page.on('pageerror',err=>errors.push(err.message.slice(0,120)));
             await ctx.route('**/*',async r=>{
@@ -63,11 +64,12 @@ jobs:
             await page.evaluate(({id,sdk,url})=>{
               const opts={url,referrer:'https://yandex.ru/',ssr:true,webvisor:false,clickmap:false,ecommerce:false,trackLinks:false,trackHash:false,accurateTrackBounce:false,sendTitle:false,disableYtm:true};
               const js='window.ym=function(){(ym.a=ym.a||[]).push(arguments)};ym.l=Date.now();ym('+id+',"init",'+JSON.stringify(opts)+')';
-              const source='<!doctype html><meta name="referrer" content="no-referrer"><base href="'+url+'"><script>'+js+'</script><script async referrerpolicy="no-referrer" src="'+sdk+'" onerror="parent.postMessage(\'metrica-error\',\'*\')"></script>';
+              // Give the driver time to attach to the sandbox before the initial script request.
+              const source='<!doctype html><meta name="referrer" content="no-referrer"><base href="'+url+'"><script>'+js+'</script><script>setTimeout(()=>{const script=document.createElement("script");script.async=true;script.referrerPolicy="no-referrer";script.src="'+sdk+'";document.head.append(script)},700)</script>';
               const f=document.createElement('iframe');f.hidden=true;
               f.sandbox='allow-scripts';f.referrerPolicy='no-referrer';f.srcdoc=source;document.body.append(f);
             },{id,sdk,url});
-            await page.waitForTimeout(3000);
+            await page.waitForTimeout(4000);
             await page.fill('input','SyntheticInput');
             await page.click('button');
             await page.waitForTimeout(1600);
