@@ -125,22 +125,28 @@
         <aside class="catalog-note" aria-label="О каталоге"><span class="note-icon" aria-hidden="true"><svg class="small-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 18L18 6M6 6H18V18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p>Разные направления — один удобный старт.<span>Первые два приложения работают в браузере. Для Windows доступна загрузка с GitHub.</span></p></aside>
       </main>
 
-      <section class="analytics" aria-label="Настройки аналитики" hidden>
-        <button type="button" aria-controls="analytics-options" aria-expanded="true">Настройки аналитики</button>
-        <span id="analytics-choice">Необязательная</span>
-        <div id="analytics-options">
-          <p>Яндекс.Метрика помогает оценивать посещаемость каталога. С вашего разрешения Яндекс получает адрес страницы, источник перехода и технические данные устройства, определяет регион по IP и может использовать cookies.</p>
-          <p>Каталог работает и без аналитики. Выбор действует только здесь. Вы можете изменить его в любой момент.</p>
+      <footer class="site-footer">
+        <span>Проекты <a href="https://github.com/Witya-Nadven369">Witya-Nadven369 <span aria-hidden="true"><svg class="small-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 18L18 6M6 6H18V18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></span>
+        <button type="button" class="analytics-toggle" aria-controls="analytics-options" aria-haspopup="dialog" hidden>Настройки аналитики</button>
+        <span class="footer-note">Выберите задачу. Откройте приложение.</span>
+      </footer>
+      <dialog class="analytics" id="analytics-options" aria-labelledby="analytics-title">
+        <header>
+          <h2 id="analytics-title">Настройки аналитики</h2>
+          <button type="button" class="analytics-close" aria-label="Закрыть">
+            <svg class="small-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+        </header>
+        <strong id="analytics-choice">Аналитика выключена</strong>
+        <p>Яндекс.Метрика помогает оценить посещаемость каталога. С вашего разрешения Яндекс получает адрес страницы, источник перехода и данные устройства, определяет регион по IP и может использовать cookies.</p>
+        <p>Каталог работает и без аналитики. Выбор действует только здесь. Вы можете изменить его в любой момент.</p>
+        <p role="status" hidden></p>
+        <p class="analytics-unavailable" hidden>В этой вкладке счётчик не загрузился. Каталог работает как обычно.</p>
+        <div class="analytics-actions">
           <button type="button" value="accepted">Разрешить аналитику</button>
           <button type="button" value="declined">Без аналитики</button>
         </div>
-        <p role="status" hidden></p>
-      </section>
-
-      <footer class="site-footer">
-        <span>Проекты <a href="https://github.com/Witya-Nadven369">Witya-Nadven369 <span aria-hidden="true"><svg class="small-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 18L18 6M6 6H18V18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></span>
-        <span class="footer-note">Выберите задачу. Откройте приложение.</span>
-      </footer>
+      </dialog>
     </div>
   </body>
 </html>

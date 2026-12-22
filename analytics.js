@@ -4,8 +4,9 @@ const SITE_URL = 'https://witya-nadven369.github.io/'
 const counterId = 115285645
 const key = 'catalog.analytics.v1.' + counterId
 const settings = document.querySelector('.analytics')
-const toggle = settings.querySelector('[aria-controls]')
-const options = document.getElementById('analytics-options')
+const toggle = document.querySelector('.analytics-toggle')
+const choices = settings.querySelectorAll('button[value]')
+const unavailable = settings.querySelector('.analytics-unavailable')
 const statusText = settings.querySelector('[role="status"]')
 let activeFrame = null
 
@@ -68,11 +69,6 @@ function showStatus(message) {
   statusText.hidden = !message
 }
 
-function expand(open) {
-  options.hidden = !open
-  toggle.setAttribute('aria-expanded', String(open))
-}
-
 function stop() {
   // Destroy the complete browsing context, even during an SDK download.
   activeFrame?.remove()
@@ -81,9 +77,9 @@ function stop() {
 
 function applyChoice(choice) {
   document.getElementById('analytics-choice').textContent =
-    choice === 'accepted' ? 'Разрешена' : choice === 'declined' ? 'Отключена' : 'Необязательная'
-  for (const button of options.querySelectorAll('button')) button.disabled = button.value === choice
-  expand(choice === null)
+    choice === 'accepted' ? 'Вы разрешили аналитику' : choice === 'declined' ? 'Вы отказались от аналитики' : 'Аналитика выключена'
+  for (const button of choices) button.disabled = button.value === choice
+  unavailable.hidden = true
   if (choice !== 'accepted') {
     stop()
   } else if (!activeFrame) {
@@ -96,7 +92,7 @@ function applyChoice(choice) {
 
 function failed() {
   stop()
-  showStatus('Аналитика не подключилась. Каталог работает как обычно.')
+  unavailable.hidden = false
 }
 
 function choose(choice) {
@@ -109,7 +105,7 @@ function choose(choice) {
     }
   }
   applyChoice(choice)
-  toggle.focus({ preventScroll: true })
+  settings.close()
 }
 
 window.addEventListener('message', event => {
@@ -120,9 +116,10 @@ window.addEventListener('storage', event => {
   showStatus('')
   applyChoice(readChoice())
 })
-toggle.addEventListener('click', () => expand(options.hidden))
-for (const button of options.querySelectorAll('button')) {
+toggle.addEventListener('click', () => settings.showModal())
+settings.querySelector('.analytics-close').addEventListener('click', () => settings.close())
+for (const button of choices) {
   button.addEventListener('click', () => choose(button.value))
 }
-settings.hidden = false
+toggle.hidden = false
 applyChoice(readChoice())
